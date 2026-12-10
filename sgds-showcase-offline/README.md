@@ -1,8 +1,11 @@
-# SGDS Component Showcase (HTML/CSS only)
+# SGDS Component Showcase: offline version
 
 One page that shows every component in
 [GovTechSG/sgds-web-component](https://github.com/GovTechSG/sgds-web-component/tree/master/src/components).
 No React and no build step.
+
+This version bundles SGDS in `vendor/sgds/`, so it works without internet.
+For the version that loads SGDS from the jsDelivr CDN, see [`../sgds-showcase-cdn/`](../sgds-showcase-cdn/).
 
 ## Run
 
@@ -34,7 +37,7 @@ The CSS files `@import` each other by relative path, so keep them in this layout
 
 ### Upgrading SGDS
 
-Inside `sgds-showcase/`:
+Inside `sgds-showcase-offline/`:
 
     npm pack @govtechsg/sgds-web-component@<version>
     tar xzf govtechsg-sgds-web-component-<version>.tgz
@@ -44,9 +47,6 @@ Inside `sgds-showcase/`:
     rm -rf package govtechsg-sgds-web-component-*.tgz
 
 Then update the version badge in `index.html`.
-
-To use the CDN instead, replace `vendor/sgds/` in the four `<link>`/`<script>` tags at the top of
-`index.html` with `https://cdn.jsdelivr.net/npm/@govtechsg/sgds-web-component@3.33.0/`.
 
 ## Notes
 
