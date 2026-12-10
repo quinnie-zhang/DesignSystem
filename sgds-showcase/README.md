@@ -16,18 +16,37 @@ Open `index.html` in a browser. Or serve the folder:
 |------|---------|
 | `index.html` | All 51 component demos, one `<section>` each |
 | `css/showcase.css` | Page layout only (index, demo boxes, code viewer). Uses SGDS tokens such as `--sgds-bg-default` so it follows day/night themes |
+| `vendor/sgds/` | Local copy of SGDS v3.33.0 (see below) |
 | `js/showcase.js` | Small helpers: builds the left index and filter, "View code" and copy, night-mode switch, opens the modal, drawer and toast demos |
 
-SGDS is loaded from jsDelivr, pinned to **v3.33.0**:
+SGDS v3.33.0 is bundled in `vendor/sgds/`, so the page needs no CDN and works offline.
+Only the sample photos in a few card and avatar demos come from the internet.
 
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@govtechsg/sgds-web-component@3.33.0/themes/day.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@govtechsg/sgds-web-component@3.33.0/themes/night.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@govtechsg/sgds-web-component@3.33.0/css/sgds.css" />
-<script src="https://cdn.jsdelivr.net/npm/@govtechsg/sgds-web-component@3.33.0/index.umd.min.js"></script>
+```
+vendor/sgds/
+├── index.umd.min.js      all components
+├── LICENSE.txt           SGDS MIT licence
+├── themes/  day.css  night.css  root.css  responsive.css  deprecated.css
+└── css/     sgds.css  reboot.css  grid.css
 ```
 
-To upgrade, change `3.33.0` in the four URLs in `index.html`.
+The CSS files `@import` each other by relative path, so keep them in this layout.
+
+### Upgrading SGDS
+
+Inside `sgds-showcase/`:
+
+    npm pack @govtechsg/sgds-web-component@<version>
+    tar xzf govtechsg-sgds-web-component-<version>.tgz
+    cp package/index.umd.min.js package/LICENSE.txt vendor/sgds/
+    cp package/themes/{day,night,root,responsive,deprecated}.css vendor/sgds/themes/
+    cp package/css/{sgds,reboot,grid}.css vendor/sgds/css/
+    rm -rf package govtechsg-sgds-web-component-*.tgz
+
+Then update the version badge in `index.html`.
+
+To use the CDN instead, replace `vendor/sgds/` in the four `<link>`/`<script>` tags at the top of
+`index.html` with `https://cdn.jsdelivr.net/npm/@govtechsg/sgds-web-component@3.33.0/`.
 
 ## Notes
 
