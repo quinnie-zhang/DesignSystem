@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SGDS Components – Single Page Showcase</title>
+
+  <!-- SGDS styles (pinned version; bump intentionally) -->
+  <link rel="stylesheet" href="vendor/sgds/themes/day.css" />
+  <link rel="stylesheet" href="vendor/sgds/themes/night.css" />
+  <link rel="stylesheet" href="vendor/sgds/css/sgds.css" />
+  <link rel="stylesheet" href="css/showcase.css" />
+
+  <!-- Order matters: showcase.js snapshots the raw HTML of each demo before SGDS upgrades the elements. -->
+  <script defer src="js/showcase.js"></script>
+  <script defer src="vendor/sgds/index.umd.min.js"></script>
+</head>
+<body>
+
+<sgds-masthead fluid></sgds-masthead>
+
+<div class="layout">
+  <!-- ================= Index ================= -->
+  <aside class="index" aria-label="Component index">
+    <sgds-input id="filter" type="search" placeholder="Filter components…" size="sm">
+      <sgds-icon slot="icon" name="search"></sgds-icon>
+    </sgds-input>
+    <h2>Components</h2>
+    <p class="count" id="count"></p>
+    <ul id="index-list"></ul>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <h1>SGDS Components</h1>
+      <p>Every component from the Singapore Government Design System web-component library
+        (<code>@govtechsg/sgds-web-component</code>), on one page, using plain HTML and CSS. No React,
+        no build step. Click <em>View code</em> under any example to see and copy its markup.</p>
+      <div class="toolbar">
+        <sgds-switch id="theme-switch">Night mode</sgds-switch>
+        <sgds-badge variant="neutral" outlined>v3.33.0</sgds-badge>
+      </div>
+    </header>
+
+    <!-- ===================================================== Accordion -->
+    <section class="component" id="accordion" data-name="Accordion">
+      <h2>Accordion</h2><span class="tag">&lt;sgds-accordion&gt;</span>
+      <p class="desc">Vertically stacked headers that expand to reveal related content.</p>
+      <h3>Default</h3>
+      <div class="demo">
+        <sgds-accordion>
+          <sgds-accordion-item open>
+            <div slot="header">Accordion title #1</div>
+            <div slot="content">Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores soluta eaque fugit fuga distinctio?</div>
+          </sgds-accordion-item>
+          <sgds-accordion-item>
+            <div slot="header">Accordion title #2</div>
+            <div slot="content">Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores soluta eaque fugit fuga distinctio?</div>
+          </sgds-accordion-item>
+          <sgds-accordion-item disabled>
+            <div slot="header">Accordion title #3 (disabled)</div>
+            <div slot="content">Disabled content.</div>
+          </sgds-accordion-item>
+        </sgds-accordion>
+      </div>
+      <h3>Border variant, allow multiple open</h3>
+      <div class="demo">
+        <sgds-accordion variant="border" allowMultiple>
+          <sgds-accordion-item open>
+            <div slot="header">Eligibility</div>
+            <div slot="content">Singapore Citizens and Permanent Residents aged 21 and above.</div>
+          </sgds-accordion-item>
+          <sgds-accordion-item open>
+            <div slot="header">Documents required</div>
+            <div slot="content">NRIC, proof of address, latest payslip.</div>
+          </sgds-accordion-item>
+        </sgds-accordion>
+      </div>
+    </section>
+
+    <!-- ===================================================== Alert -->
+    <section class="component" id="alert" data-name="Alert">
+      <h2>Alert</h2><span class="tag">&lt;sgds-alert&gt;</span>
+      <p class="desc">Contextual feedback messages for user actions.</p>
+      <div class="demo stack">
+        <sgds-alert show variant="info" title="Info alert" dismissible>
+          <sgds-icon slot="icon" name="info-circle-fill" size="md"></sgds-icon>
+          This is an informational message with a <a href="#">link</a>.
+        </sgds-alert>
+        <sgds-alert show variant="success" title="Success alert" dismissible>
+          <sgds-icon slot="icon" name="check-circle-fill" size="md"></sgds-icon>
+          Operation completed successfully.
+        </sgds-alert>
+        <sgds-alert show variant="warning" title="Warning alert">
+          <sgds-icon slot="icon" name="exclamation-triangle-fill" size="md"></sgds-icon>
+          Proceed with caution before making changes.
+        </sgds-alert>
+        <sgds-alert show variant="danger" title="Error alert">
+          <sgds-icon slot="icon" name="exclamation-circle-fill" size="md"></sgds-icon>
+          Something went wrong. Please try again.
+        </sgds-alert>
+        <sgds-alert show variant="neutral" title="Outlined neutral" outlined>
+          <sgds-icon slot="icon" name="info-circle-fill" size="md"></sgds-icon>
+          Neutral information for your reference.
+        </sgds-alert>
+      </div>
+    </section>
+
+    <!-- ===================================================== Appnav -->
+    <section class="component" id="appnav" data-name="Appnav">
+      <h2>Appnav</h2><span class="tag">&lt;sgds-appnav&gt;</span>
+      <p class="desc">Application top bar for dashboards and internal tools.</p>
+      <div class="demo flush">
+        <sgds-appnav>
+          <sgds-icon-button name="menu" slot="start" variant="ghost" tone="fixed-light" size="sm" ariaLabel="Open side menu"></sgds-icon-button>
+          <a slot="brand" href="#" style="color:#fff;font-weight:700;text-decoration:none">My App</a>
+          <sgds-icon-button name="moon" variant="ghost" tone="fixed-light" size="sm" ariaLabel="Toggle dark mode"></sgds-icon-button>
+          <sgds-icon-button name="bell" variant="ghost" tone="fixed-light" size="sm" ariaLabel="Notifications"></sgds-icon-button>
+        </sgds-appnav>
+      </div>
+    </section>
+
+    <!-- ===================================================== Avatar -->
+    <section class="component" id="avatar" data-name="Avatar">
+      <h2>Avatar</h2><span class="tag">&lt;sgds-avatar&gt;</span>
+      <p class="desc">Represents a user with an icon, image or initials.</p>
+      <sgds-alert show variant="warning" title="Not in the npm release yet" style="margin-bottom:16px">
+        <sgds-icon slot="icon" name="exclamation-triangle-fill" size="md"></sgds-icon>
+        This component is on the SGDS GitHub <code>master</code> branch but is not in v3.33.0 on npm. The markup below is correct and will render once you upgrade to a release that includes it.
+      </sgds-alert>
+      <div class="demo">
+        <div class="row">
+          <sgds-avatar tooltiptext="Default avatar"></sgds-avatar>
+          <sgds-avatar variant="image" src="https://i.pravatar.cc/150?img=5" alt="User" tooltiptext="Jane Tan"></sgds-avatar>
+          <sgds-avatar variant="initials" initials="AL" tooltiptext="Ah Lim"></sgds-avatar>
+        </div>
+        <div class="row">
+          <sgds-avatar size="2-xs" variant="initials" initials="XS"></sgds-avatar>
+          <sgds-avatar size="xs" variant="initials" initials="XS"></sgds-avatar>
+          <sgds-avatar size="sm" variant="initials" initials="SM"></sgds-avatar>
+          <sgds-avatar size="md" variant="initials" initials="MD"></sgds-avatar>
+          <sgds-avatar size="lg" variant="initials" initials="LG"></sgds-avatar>
+          <sgds-avatar size="xl" variant="initials" initials="XL"></sgds-avatar>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== Badge -->
+    <section class="component" id="badge" data-name="Badge">
+      <h2>Badge</h2><span class="tag">&lt;sgds-badge&gt;</span>
+      <p class="desc">Small labels for status, counts or categories.</p>
+      <div class="demo">
+        <div class="row">
+          <sgds-badge variant="primary">Primary</sgds-badge>
+          <sgds-badge variant="accent">Accent</sgds-badge>
+          <sgds-badge variant="success">Success</sgds-badge>
+          <sgds-badge variant="danger">Danger</sgds-badge>
+          <sgds-badge variant="warning">Warning</sgds-badge>
+          <sgds-badge variant="cyan">Cyan</sgds-badge>
+          <sgds-badge variant="purple">Purple</sgds-badge>
+          <sgds-badge variant="neutral">Neutral</sgds-badge>
+        </div>
+        <div class="row">
+          <sgds-badge variant="primary" outlined>Primary</sgds-badge>
+          <sgds-badge variant="success" outlined>Success</sgds-badge>
+          <sgds-badge variant="danger" outlined>Danger</sgds-badge>
+          <sgds-badge variant="neutral" outlined>Neutral</sgds-badge>
+        </div>
+        <div class="row">
+          <sgds-badge variant="primary" show dismissible>Dismissible</sgds-badge>
+          <sgds-badge variant="accent" show dismissible outlined>Dismissible outlined</sgds-badge>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== Breadcrumb -->
+    <section class="component" id="breadcrumb" data-name="Breadcrumb">
+      <h2>Breadcrumb</h2><span class="tag">&lt;sgds-breadcrumb&gt;</span>
+      <p class="desc">Shows the current page's location in the site hierarchy.</p>
+      <div class="demo">
+        <sgds-breadcrumb>
+          <sgds-breadcrumb-item><a href="#">Home</a></sgds-breadcrumb-item>
+          <sgds-breadcrumb-item><a href="#">Services</a></sgds-breadcrumb-item>
+          <sgds-breadcrumb-item active><a href="#">Apply</a></sgds-breadcrumb-item>
+        </sgds-breadcrumb>
+      </div>
+    </section>
+
+    <!-- ===================================================== Button -->
+    <section class="component" id="button" data-name="Button">
+      <h2>Button</h2><span class="tag">&lt;sgds-button&gt;</span>
+      <p class="desc">Triggers an action. Variants, tones, sizes and states.</p>
+      <h3>Variants</h3>
+      <div class="demo">
+        <div class="row">
+          <sgds-button>Primary</sgds-button>
+          <sgds-button variant="outline">Outline</sgds-button>
+          <sgds-button variant="ghost">Ghost</sgds-button>
+          <sgds-button tone="danger">Danger</sgds-button>
+          <sgds-button tone="neutral">Neutral</sgds-button>
+          <sgds-button tone="brand">Brand</sgds-button>
+        </div>
+      </div>
+      <h3>Sizes, icons and states</h3>
+      <div class="demo">
+        <div class="row">
+          <sgds-button size="xs">Extra small</sgds-button>
+          <sgds-button size="sm">Small</sgds-button>
+          <sgds-button size="md">Medium</sgds-button>
+          <sgds-button size="lg">Large</sgds-button>
+        </div>
+        <div class="row">
+          <sgds-button><sgds-icon slot="leftIcon" name="download"></sgds-icon>Download</sgds-button>
+          <sgds-button variant="outline">Next<sgds-icon slot="rightIcon" name="arrow-right"></sgds-icon></sgds-button>
+          <sgds-button loading>Loading</sgds-button>
+          <sgds-button disabled>Disabled</sgds-button>
+          <sgds-button href="#button">As link</sgds-button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== Card -->
+    <section class="component" id="card" data-name="Card">
+      <h2>Card</h2><span class="tag">&lt;sgds-card&gt;</span>
+      <p class="desc">Flexible content container with image, icon, title, description and footer slots.</p>
+      <div class="demo grid-2">
+        <sgds-card>
+          <img slot="image" alt="Food on a table" src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&amp;fit=crop&amp;w=800&amp;q=80" />
+          <span slot="subtitle">SUBTITLE</span>
+          <span slot="title">Card with image</span>
+          <span slot="description">Some quick example text to build on the card title and make up the bulk of the card's content.</span>
+          <sgds-link slot="footer"><a href="#">Go somewhere <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
+        </sgds-card>
+        <sgds-card tinted>
+          <sgds-icon slot="icon" name="placeholder" size="3-xl"></sgds-icon>
+          <span slot="subtitle">SUBTITLE</span>
+          <span slot="title">Tinted icon card</span>
+          <span slot="description">Cards can show an icon instead of an image.</span>
+          <sgds-link slot="footer"><a href="#">Learn more <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
+        </sgds-card>
+        <sgds-card stretchedLink orientation="horizontal">
+          <img slot="image" alt="Food on a table" src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&amp;fit=crop&amp;w=800&amp;q=80" />
+          <span slot="title">Horizontal, stretched link</span>
+          <span slot="description">The whole card is clickable.</span>
+          <sgds-link slot="footer"><a href="#">Open</a></sgds-link>
+        </sgds-card>
+      </div>
+    </section>
+
+    <!-- ===================================================== Checkbox -->
+    <section class="component" id="checkbox" data-name="Checkbox">
+      <h2>Checkbox</h2><span class="tag">&lt;sgds-checkbox&gt; · &lt;sgds-checkbox-group&gt;</span>
+      <p class="desc">Select one or more options.</p>
+      <div class="demo stack">
+        <sgds-checkbox-group label="Dietary requirements" hintText="Check all that apply">
+          <sgds-checkbox value="vegetarian">Vegetarian</sgds-checkbox>
+          <sgds-checkbox value="halal">Halal</sgds-checkbox>
+          <sgds-checkbox value="vegan">Vegan</sgds-checkbox>
+        </sgds-checkbox-group>
+        <div class="row">
+          <sgds-checkbox checked>Checked</sgds-checkbox>
+          <sgds-checkbox indeterminate>Indeterminate</sgds-checkbox>
+          <sgds-checkbox disabled>Disabled</sgds-checkbox>
+          <sgds-checkbox disabled checked>Disabled checked</sgds-checkbox>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== Close Button -->
+    <section class="component" id="close-button" data-name="Close Button">
+      <h2>Close Button</h2><span class="tag">&lt;sgds-close-button&gt;</span>
+      <p class="desc">Generic dismiss button.</p>
+      <div class="demo row">
+        <sgds-close-button size="sm" ariaLabel="Close"></sgds-close-button>
+        <sgds-close-button size="md" ariaLabel="Close"></sgds-close-button>
+        <sgds-close-button size="lg" ariaLabel="Close"></sgds-close-button>
+        <sgds-close-button disabled ariaLabel="Close"></sgds-close-button>
+      </div>
+    </section>
+
+    <!-- ===================================================== Combo Box -->
+    <section class="component" id="combo-box" data-name="Combo Box">
+      <h2>Combo Box</h2><span class="tag">&lt;sgds-combo-box&gt;</span>
+      <p class="desc">Text input with filterable suggestions; single or multi-select.</p>
+      <div class="demo grid-2">
+        <sgds-combo-box label="Fruit" placeholder="Type to search" hintText="Single select" clearable>
+          <sgds-combo-box-option value="apple">Apple</sgds-combo-box-option>
+          <sgds-combo-box-option value="apricot">Apricot</sgds-combo-box-option>
+          <sgds-combo-box-option value="durian">Durian</sgds-combo-box-option>
+          <sgds-combo-box-option value="mango">Mango</sgds-combo-box-option>
+        </sgds-combo-box>
+        <sgds-combo-box label="Fruits" placeholder="Pick several" hintText="Multi select" multiselect clearable>
+          <sgds-combo-box-option value="apple">Apple</sgds-combo-box-option>
+          <sgds-combo-box-option value="apricot">Apricot</sgds-combo-box-option>
+          <sgds-combo-box-option value="durian">Durian</sgds-combo-box-option>
+          <sgds-combo-box-option value="mango">Mango</sgds-combo-box-option>
+        </sgds-combo-box>
+      </div>
+    </section>
+
+    <!-- ===================================================== Data Table -->
+    <section class="component" id="data-table" data-name="Data Table">
+      <h2>Data Table</h2><span class="tag">&lt;sgds-data-table&gt;</span>
+      <p class="desc">Table with sorting, selection and pagination built in.</p>
+      <div class="demo">
+        <sgds-data-table dataLength="5" itemsPerPage="5" currentPage="1">
+          <sgds-data-table-row>
+            <sgds-data-table-head>#</sgds-data-table-head>
+            <sgds-data-table-head>Name</sgds-data-table-head>
+            <sgds-data-table-head sorting>Status</sgds-data-table-head>
+            <sgds-data-table-head>Age</sgds-data-table-head>
+            <sgds-data-table-head>Action</sgds-data-table-head>
+          </sgds-data-table-row>
+          <sgds-data-table-row>
+            <sgds-data-table-cell>1</sgds-data-table-cell>
+            <sgds-data-table-cell>Tan Wei Ming</sgds-data-table-cell>
+            <sgds-data-table-cell><sgds-badge variant="success" outlined>Active</sgds-badge></sgds-data-table-cell>
+            <sgds-data-table-cell>34</sgds-data-table-cell>
+            <sgds-data-table-cell><sgds-overflow-menu size="sm"><sgds-dropdown-item>View</sgds-dropdown-item><sgds-dropdown-item>Edit</sgds-dropdown-item></sgds-overflow-menu></sgds-data-table-cell>
+          </sgds-data-table-row>
+          <sgds-data-table-row>
+            <sgds-data-table-cell>2</sgds-data-table-cell>
+            <sgds-data-table-cell>Nur Aisyah</sgds-data-table-cell>
+            <sgds-data-table-cell><sgds-badge variant="warning" outlined>Pending</sgds-badge></sgds-data-table-cell>
+            <sgds-data-table-cell>28</sgds-data-table-cell>
+            <sgds-data-table-cell><sgds-overflow-menu size="sm"><sgds-dropdown-item>View</sgds-dropdown-item><sgds-dropdown-item>Edit</sgds-dropdown-item></sgds-overflow-menu></sgds-data-table-cell>
+          </sgds-data-table-row>
+          <sgds-data-table-row>
+            <sgds-data-table-cell>3</sgds-data-table-cell>
+            <sgds-data-table-cell>Rajesh Kumar</sgds-data-table-cell>
+            <sgds-data-table-cell><sgds-badge variant="neutral" outlined>Inactive</sgds-badge></sgds-data-table-cell>
+            <sgds-data-table-cell>45</sgds-data-table-cell>
+            <sgds-data-table-cell><sgds-overflow-menu size="sm"><sgds-dropdown-item>View</sgds-dropdown-item><sgds-dropdown-item>Edit</sgds-dropdown-item></sgds-overflow-menu></sgds-data-table-cell>
+          </sgds-data-table-row>
+        </sgds-data-table>
+      </div>
+    </section>
+
+    <!-- ===================================================== Datepicker -->
+    <section class="component" id="datepicker" data-name="Datepicker">
+      <h2>Datepicker</h2><span class="tag">&lt;sgds-datepicker&gt;</span>
+      <p class="desc">Pick a single date or a date range.</p>
+      <div class="demo grid-2">
+        <sgds-datepicker label="Appointment date" hintText="DD/MM/YYYY"></sgds-datepicker>
+        <sgds-datepicker label="Travel period" mode="range" hintText="Select start and end"></sgds-datepicker>
+      </div>
+    </section>
+
+    <!-- ===================================================== Description List -->
+    <section class="component" id="description-list" data-name="Description List">
+      <h2>Description List</h2><span class="tag">&lt;sgds-description-list-group&gt;</span>
+      <p class="desc">Label and value pairs, for summaries and review pages.</p>
+      <div class="demo grid-2">
+        <sgds-description-list-group bordered>
+          <span slot="title">Applicant details</span>
+          <span slot="description">Please check before submitting.</span>
+          <sgds-description-list>Full name<span slot="data">Tan Wei Ming</span></sgds-description-list>
+          <sgds-description-list>NRIC<span slot="data">S1234567A</span></sgds-description-list>
+          <sgds-description-list>Email<span slot="data">weiming@example.com</span></sgds-description-list>
+        </sgds-description-list-group>
+        <sgds-description-list-group stacked>
+          <span slot="title">Stacked</span>
+          <sgds-description-list>Address<span slot="data">1 Example Road, Singapore 123456</span></sgds-description-list>
+          <sgds-description-list>Contact<span slot="data">+65 6123 4567</span></sgds-description-list>
+        </sgds-description-list-group>
+      </div>
+    </section>
+
+    <!-- ===================================================== Divider -->
+    <section class="component" id="divider" data-name="Divider">
+      <h2>Divider</h2><span class="tag">&lt;sgds-divider&gt;</span>
+      <p class="desc">Separates content horizontally or vertically.</p>
+      <div class="demo stack">
+        <sgds-divider></sgds-divider>
+        <sgds-divider thickness="thick"></sgds-divider>
+        <sgds-divider thickness="thicker"></sgds-divider>
+        <div class="row" style="height:40px">Left <sgds-divider orientation="vertical"></sgds-divider> Right</div>
+      </div>
+    </section>
+
+    <!-- ===================================================== Drawer -->
+    <section class="component" id="drawer" data-name="Drawer">
+      <h2>Drawer</h2><span class="tag">&lt;sgds-drawer&gt;</span>
+      <p class="desc">Panel that slides in from an edge of the screen.</p>
+      <div class="demo row">
+        <sgds-button data-open="#drawer-end">Open end drawer</sgds-button>
+        <sgds-button variant="outline" data-open="#drawer-start">Open start drawer</sgds-button>
+        <sgds-drawer id="drawer-end" placement="end">
+          <h4 slot="title">Filters</h4>
+          <span slot="description">Refine your results</span>
+          <sgds-checkbox-group label="Category">
+            <sgds-checkbox value="a">Housing</sgds-checkbox>
+            <sgds-checkbox value="b">Healthcare</sgds-checkbox>
+            <sgds-checkbox value="c">Education</sgds-checkbox>
+          </sgds-checkbox-group>
+          <div slot="footer"><sgds-button data-close>Apply</sgds-button></div>
+        </sgds-drawer>
+        <sgds-drawer id="drawer-start" placement="start" size="sm">
+          <h4 slot="title">Start drawer</h4>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          <div slot="footer"><sgds-button variant="outline" data-close>Close</sgds-button></div>
+        </sgds-drawer>
+      </div>
+    </section>
+
+    <!-- ===================================================== Dropdown -->
+    <section class="component" id="dropdown" data-name="Dropdown">
+      <h2>Dropdown</h2><span class="tag">&lt;sgds-dropdown&gt;</span>
+      <p class="desc">Toggle a list of links or actions.</p>
+      <div class="demo row" style="min-height:220px;align-items:flex-start">
+        <sgds-dropdown>
+          <sgds-button slot="toggler">Dropdown <sgds-icon name="chevron-down" slot="rightIcon"></sgds-icon></sgds-button>
+          <sgds-dropdown-item><a href="#">Item #1</a></sgds-dropdown-item>
+          <sgds-dropdown-item active><a href="#">Item #2 (active)</a></sgds-dropdown-item>
+          <sgds-dropdown-item disabled>Item #3 (disabled)</sgds-dropdown-item>
+          <sgds-dropdown-item>Item #4</sgds-dropdown-item>
+        </sgds-dropdown>
+        <sgds-dropdown menuAlignRight>
+          <sgds-button slot="toggler" variant="outline">Aligned right <sgds-icon name="chevron-down" slot="rightIcon"></sgds-icon></sgds-button>
+          <sgds-dropdown-item>Profile</sgds-dropdown-item>
+          <sgds-dropdown-item>Settings</sgds-dropdown-item>
+          <sgds-dropdown-item>Log out</sgds-dropdown-item>
+        </sgds-dropdown>
+      </div>
+    </section>
+
+    <!-- ===================================================== File Upload -->
+    <section class="component" id="file-upload" data-name="File Upload">
+      <h2>File Upload</h2><span class="tag">&lt;sgds-file-upload&gt;</span>
+      <p class="desc">Lets users attach one or more files.</p>
+      <div class="demo grid-2">
+        <sgds-file-upload label="Supporting document" hintText="PDF up to 5MB" accept=".pdf">Choose file</sgds-file-upload>
+        <sgds-file-upload label="Photos" hintText="Select several" multiple variant="drag-and-drop">Choose files</sgds-file-upload>
+      </div>
+    </section>
+
+    <!-- ===================================================== Footer -->
+    <section class="component" id="footer" data-name="Footer">
+      <h2>Footer</h2><span class="tag">&lt;sgds-footer&gt;</span>
+      <p class="desc">Site footer with link groups and standard government links.</p>
+      <div class="demo flush">
+        <sgds-footer contacthref="#" feedbackhref="#" faqhref="#" privacyhref="#" termsofusehref="#">
+          <h3 slot="title">Name of digital service</h3>
+          <span slot="description">Description of the digital service</span>
+          <sgds-footer-item slot="items">
+            <div slot="title">Guidelines</div>
+            <sgds-link><a href="#">Eligibility</a></sgds-link>
+            <sgds-link><a href="#">How to apply</a></sgds-link>
+          </sgds-footer-item>
+          <sgds-footer-item slot="items">
+            <div slot="title">Resources</div>
+            <sgds-link><a href="#">Forms and templates</a></sgds-link>
+            <sgds-link><a href="#">Guides</a></sgds-link>
+          </sgds-footer-item>
+        </sgds-footer>
+      </div>
+    </section>
+
+    <!-- ===================================================== Icon -->
+    <section class="component" id="icon" data-name="Icon">
+      <h2>Icon</h2><span class="tag">&lt;sgds-icon&gt;</span>
+      <p class="desc">Built-in SGDS icon set; pass the icon <code>name</code> and a <code>size</code>.</p>
+      <div class="demo">
+        <div class="row">
+          <sgds-icon name="search" size="lg"></sgds-icon>
+          <sgds-icon name="gear" size="lg"></sgds-icon>
+          <sgds-icon name="person" size="lg"></sgds-icon>
+          <sgds-icon name="download" size="lg"></sgds-icon>
+          <sgds-icon name="calendar" size="lg"></sgds-icon>
+          <sgds-icon name="bell" size="lg"></sgds-icon>
+          <sgds-icon name="check-circle" size="lg"></sgds-icon>
+          <sgds-icon name="exclamation-triangle" size="lg"></sgds-icon>
+          <sgds-icon name="house" size="lg"></sgds-icon>
+          <sgds-icon name="arrow-right" size="lg"></sgds-icon>
+        </div>
+        <div class="row">
+          <sgds-icon name="announcement" size="xs"></sgds-icon>
+          <sgds-icon name="announcement" size="sm"></sgds-icon>
+          <sgds-icon name="announcement" size="md"></sgds-icon>
+          <sgds-icon name="announcement" size="lg"></sgds-icon>
+          <sgds-icon name="announcement" size="xl"></sgds-icon>
+          <sgds-icon name="announcement" size="2-xl"></sgds-icon>
+          <sgds-icon name="announcement" size="3-xl"></sgds-icon>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== Icon Button -->
+    <section class="component" id="icon-button" data-name="Icon Button">
+      <h2>Icon Button</h2><span class="tag">&lt;sgds-icon-button&gt;</span>
+      <p class="desc">Button containing only an icon. Always set <code>ariaLabel</code>.</p>
+      <div class="demo">
+        <div class="row">
+          <sgds-icon-button name="placeholder" ariaLabel="Primary"></sgds-icon-button>
+          <sgds-icon-button name="placeholder" variant="outline" ariaLabel="Outline"></sgds-icon-button>
+          <sgds-icon-button name="placeholder" variant="ghost" ariaLabel="Ghost"></sgds-icon-button>
+          <sgds-icon-button name="placeholder" tone="danger" ariaLabel="Danger"></sgds-icon-button>
+          <sgds-icon-button name="placeholder" tone="neutral" ariaLabel="Neutral"></sgds-icon-button>
+          <sgds-icon-button name="placeholder" loading ariaLabel="Loading"></sgds-icon-button>
+          <sgds-icon-button name="placeholder" disabled ariaLabel="Disabled"></sgds-icon-button>
+        </div>
+        <div class="row">
+          <sgds-icon-button name="placeholder" size="xs" ariaLabel="xs"></sgds-icon-button>
+          <sgds-icon-button name="placeholder" size="sm" ariaLabel="sm"></sgds-icon-button>
+          <sgds-icon-button name="placeholder" size="md" ariaLabel="md"></sgds-icon-button>
+          <sgds-icon-button name="placeholder" size="lg" ariaLabel="lg"></sgds-icon-button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== Icon Card -->
+    <section class="component" id="icon-card" data-name="Icon Card">
+      <h2>Icon Card</h2><span class="tag">&lt;sgds-icon-card&gt;</span>
+      <p class="desc">Card led by an icon, with badges, meta and footer link.</p>
+      <div class="demo narrow">
+        <sgds-icon-card>
+          <sgds-icon slot="icon" name="box-seam" size="3-xl"></sgds-icon>
+          <sgds-badge variant="primary" slot="upper">New</sgds-badge>
+          <span slot="subtitle">EXPLORE THE FEATURES</span>
+          <span slot="title">Innovative solutions for you</span>
+          <sgds-icon-list size="sm">
+            <div role="listitem"><sgds-icon size="md" name="calendar"></sgds-icon>12 September</div>
+            <div role="listitem"><sgds-icon size="md" name="laptop"></sgds-icon>Online</div>
+          </sgds-icon-list>
+          <span slot="description">Discover how our platform can streamline your workflow and enhance productivity.</span>
+          <div slot="lower" style="display:flex;gap:8px"><sgds-badge variant="neutral" outlined>Design</sgds-badge><sgds-badge variant="neutral" outlined>Research</sgds-badge></div>
+          <sgds-link slot="footer"><a href="#">Register now <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
+        </sgds-icon-card>
+      </div>
+    </section>
+
+    <!-- ===================================================== Icon List -->
+    <section class="component" id="icon-list" data-name="Icon List">
+      <h2>Icon List</h2><span class="tag">&lt;sgds-icon-list&gt;</span>
+      <p class="desc">List of items, each led by an icon.</p>
+      <div class="demo">
+        <sgds-icon-list>
+          <div role="listitem"><sgds-icon name="calendar"></sgds-icon>12 September 2026</div>
+          <div role="listitem"><sgds-icon name="laptop"></sgds-icon>Online event</div>
+          <div role="listitem"><sgds-icon name="users"></sgds-icon>200 participants</div>
+        </sgds-icon-list>
+      </div>
+    </section>
+
+    <!-- ===================================================== Image Card -->
+    <section class="component" id="image-card" data-name="Image Card">
+      <h2>Image Card</h2><span class="tag">&lt;sgds-image-card&gt;</span>
+      <p class="desc">Card led by an image, with an image badge and an image action.</p>
+      <div class="demo narrow">
+        <sgds-image-card>
+          <img slot="image" alt="Food on a table" src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&amp;fit=crop&amp;w=800&amp;q=80" />
+          <sgds-badge variant="primary" slot="image-badge">New</sgds-badge>
+          <sgds-icon-button name="heart" size="sm" slot="image-action" ariaLabel="Add to favourites"></sgds-icon-button>
+          <span slot="subtitle">EVENTS</span>
+          <span slot="title">Food festival 2026</span>
+          <span slot="description">A weekend of local hawker favourites and cooking demos.</span>
+          <sgds-link slot="footer"><a href="#">Register now <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
+        </sgds-image-card>
+      </div>
+    </section>
+
+    <!-- ===================================================== Input -->
+    <section class="component" id="input" data-name="Input">
+      <h2>Input</h2><span class="tag">&lt;sgds-input&gt;</span>
+      <p class="desc">Single-line text field with label, hint, prefix/suffix and validation.</p>
+      <div class="demo grid-2">
+        <sgds-input label="Full name" hintText="As shown on your NRIC" placeholder="e.g. Tan Wei Ming"></sgds-input>
+        <sgds-input label="Email" type="email" placeholder="name@example.com" required hasFeedback="both" invalidFeedback="Enter a valid email"></sgds-input>
+        <sgds-input label="Search" type="search" placeholder="Search…">
+          <sgds-icon slot="icon" name="search"></sgds-icon>
+        </sgds-input>
+        <sgds-input label="Amount" type="number" prefix="S$" suffix=".00" placeholder="0"></sgds-input>
+        <sgds-input label="Invalid" value="abc" invalid hasFeedback="both" invalidFeedback="This field is invalid"></sgds-input>
+        <sgds-input label="Disabled" value="Read only value" disabled></sgds-input>
+      </div>
+    </section>
+
+    <!-- ===================================================== Link -->
+    <section class="component" id="link" data-name="Link">
+      <h2>Link</h2><span class="tag">&lt;sgds-link&gt;</span>
+      <p class="desc">Styled anchor. Wrap a normal <code>&lt;a&gt;</code>.</p>
+      <div class="demo">
+        <div class="row">
+          <sgds-link><a href="#">Default link</a></sgds-link>
+          <sgds-link size="sm"><a href="#">Small link</a></sgds-link>
+          <sgds-link size="lg"><a href="#">Large link</a></sgds-link>
+          <sgds-link variant="neutral"><a href="#">Neutral link</a></sgds-link>
+          <sgds-link><a href="#">With icon <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
+          <sgds-link disabled><a href="#">Disabled</a></sgds-link>
+        </div>
+      </div>
+      <div class="demo dark" style="margin-top:12px">
+        <sgds-link variant="light"><a href="#">Light link on dark background</a></sgds-link>
+      </div>
+    </section>
+
+    <!-- ===================================================== Mainnav -->
+    <section class="component" id="mainnav" data-name="Mainnav">
+      <h2>Mainnav</h2><span class="tag">&lt;sgds-mainnav&gt;</span>
+      <p class="desc">Primary site navigation bar; collapses into a menu on small screens.</p>
+      <div class="demo flush" style="overflow:visible">
+        <sgds-mainnav>
+          <a slot="brand" href="#" style="font-weight:700;text-decoration:none;color:inherit">My Agency</a>
+          <sgds-mainnav-item active><a href="#">Home</a></sgds-mainnav-item>
+          <sgds-mainnav-item><a href="#">About</a></sgds-mainnav-item>
+          <sgds-mainnav-dropdown ariaLabel="Services menu">
+            <span slot="toggler">Services</span>
+            <sgds-dropdown-item><a href="#">Service 1</a></sgds-dropdown-item>
+            <sgds-dropdown-item><a href="#">Service 2</a></sgds-dropdown-item>
+          </sgds-mainnav-dropdown>
+          <sgds-mainnav-item slot="end"><a href="#">Contact us</a></sgds-mainnav-item>
+          <sgds-button slot="end">Login</sgds-button>
+        </sgds-mainnav>
+      </div>
+    </section>
+
+    <!-- ===================================================== Masthead -->
+    <section class="component" id="masthead" data-name="Masthead">
+      <h2>Masthead</h2><span class="tag">&lt;sgds-masthead&gt;</span>
+      <p class="desc">The official government website banner. Required at the very top of every Singapore Government site (also used at the top of this page).</p>
+      <div class="demo flush">
+        <sgds-masthead></sgds-masthead>
+      </div>
+    </section>
+
+    <!-- ===================================================== Modal -->
+    <section class="component" id="modal" data-name="Modal">
+      <h2>Modal</h2><span class="tag">&lt;sgds-modal&gt;</span>
+      <p class="desc">Dialog over the page, for focused tasks or confirmations.</p>
+      <div class="demo row">
+        <sgds-button data-open="#modal-demo">Open modal</sgds-button>
+        <sgds-modal id="modal-demo">
+          <h2 slot="title">Confirm submission</h2>
+          <span slot="description">This action cannot be undone.</span>
+          Are you sure you want to submit your application? You will not be able to edit it afterwards.
+          <sgds-button slot="footer" variant="ghost" data-close>Cancel</sgds-button>
+          <sgds-button slot="footer" data-close>Submit</sgds-button>
+        </sgds-modal>
+      </div>
+    </section>
+
+    <!-- ===================================================== Overflow Menu -->
+    <section class="component" id="overflow-menu" data-name="Overflow Menu">
+      <h2>Overflow Menu</h2><span class="tag">&lt;sgds-overflow-menu&gt;</span>
+      <p class="desc">"More actions" kebab menu.</p>
+      <div class="demo row" style="min-height:160px;align-items:flex-start">
+        <sgds-overflow-menu>
+          <sgds-dropdown-item>View</sgds-dropdown-item>
+          <sgds-dropdown-item>Edit</sgds-dropdown-item>
+          <sgds-dropdown-item disabled>Archive</sgds-dropdown-item>
+          <sgds-dropdown-item>Delete</sgds-dropdown-item>
+        </sgds-overflow-menu>
+        <sgds-overflow-menu size="sm">
+          <sgds-dropdown-item>Small menu</sgds-dropdown-item>
+        </sgds-overflow-menu>
+      </div>
+    </section>
+
+    <!-- ===================================================== Pagination -->
+    <section class="component" id="pagination" data-name="Pagination">
+      <h2>Pagination</h2><span class="tag">&lt;sgds-pagination&gt;</span>
+      <p class="desc">Moves between pages of results.</p>
+      <div class="demo stack">
+        <sgds-pagination dataLength="100" itemsPerPage="10" currentPage="3"></sgds-pagination>
+        <sgds-pagination navigation="button" dataLength="50" itemsPerPage="10"></sgds-pagination>
+        <sgds-pagination navigation="icon-button" dataLength="50" itemsPerPage="10"></sgds-pagination>
+      </div>
+    </section>
+
+    <!-- ===================================================== Progress Bar -->
+    <section class="component" id="progress-bar" data-name="Progress Bar">
+      <h2>Progress Bar</h2><span class="tag">&lt;sgds-progress-bar&gt;</span>
+      <p class="desc">Shows how far a task has progressed.</p>
+      <div class="demo stack">
+        <sgds-progress-bar label="Not started" value="0"></sgds-progress-bar>
+        <sgds-progress-bar label="Loading" value="60"></sgds-progress-bar>
+        <sgds-progress-bar variant="neutral" label="Upload progress" value="45"></sgds-progress-bar>
+        <sgds-progress-bar label="Complete" value="100"></sgds-progress-bar>
+      </div>
+    </section>
+
+    <!-- ===================================================== Quantity Toggle -->
+    <section class="component" id="quantity-toggle" data-name="Quantity Toggle">
+      <h2>Quantity Toggle</h2><span class="tag">&lt;sgds-quantity-toggle&gt;</span>
+      <p class="desc">Number input with plus and minus buttons.</p>
+      <div class="demo row">
+        <sgds-quantity-toggle label="Tickets" value="1" min="0" max="10"></sgds-quantity-toggle>
+        <sgds-quantity-toggle label="Step of 5" value="10" step="5"></sgds-quantity-toggle>
+        <sgds-quantity-toggle label="Disabled" value="2" disabled></sgds-quantity-toggle>
+      </div>
+    </section>
+
+    <!-- ===================================================== Radio -->
+    <section class="component" id="radio" data-name="Radio">
+      <h2>Radio</h2><span class="tag">&lt;sgds-radio-group&gt; · &lt;sgds-radio&gt;</span>
+      <p class="desc">Select exactly one option from a set.</p>
+      <div class="demo grid-2">
+        <sgds-radio-group label="Size" name="size" value="medium" hintText="Pick one">
+          <sgds-radio value="small">Small</sgds-radio>
+          <sgds-radio value="medium">Medium</sgds-radio>
+          <sgds-radio value="large">Large</sgds-radio>
+        </sgds-radio-group>
+        <sgds-radio-group label="Plan" name="plan">
+          <sgds-radio value="free">Free</sgds-radio>
+          <sgds-radio value="pro">Pro</sgds-radio>
+          <sgds-radio value="enterprise" disabled>Enterprise (unavailable)</sgds-radio>
+        </sgds-radio-group>
+      </div>
+    </section>
+
+    <!-- ===================================================== Select -->
+    <section class="component" id="select" data-name="Select">
+      <h2>Select</h2><span class="tag">&lt;sgds-select&gt;</span>
+      <p class="desc">Choose one option from a dropdown list.</p>
+      <div class="demo grid-2">
+        <sgds-select label="Housing type" placeholder="Select an option" hintText="Choose your housing type">
+          <sgds-select-option value="hdb">HDB flat</sgds-select-option>
+          <sgds-select-option value="condo">Condominium</sgds-select-option>
+          <sgds-select-option value="landed">Landed property</sgds-select-option>
+        </sgds-select>
+        <sgds-select label="Disabled" placeholder="Not available" disabled>
+          <sgds-select-option value="1">Option 1</sgds-select-option>
+        </sgds-select>
+      </div>
+    </section>
+
+    <!-- ===================================================== Sidebar -->
+    <section class="component" id="sidebar" data-name="Sidebar">
+      <h2>Sidebar</h2><span class="tag">&lt;sgds-sidebar&gt;</span>
+      <p class="desc">Collapsible app navigation with sections, groups and items.</p>
+      <div class="demo flush">
+        <div class="sidebar-frame">
+          <sgds-sidebar active="meetings">
+            <div slot="upper">My App</div>
+            <sgds-sidebar-section title="Main" name="main">
+              <sgds-sidebar-group title="Dashboard" name="dashboard">
+                <sgds-icon name="house" slot="icon" size="md"></sgds-icon>
+                <sgds-sidebar-item title="Latest sales" name="latest-sales"><sgds-icon name="building" slot="icon" size="md"></sgds-icon></sgds-sidebar-item>
+                <sgds-sidebar-item title="Refunds" name="refunds"><sgds-icon name="building" slot="icon" size="md"></sgds-icon></sgds-sidebar-item>
+              </sgds-sidebar-group>
+              <sgds-sidebar-item title="Meetings" name="meetings"><sgds-icon name="calendar" slot="icon" size="md"></sgds-icon></sgds-sidebar-item>
+              <sgds-sidebar-item title="Gallery" name="gallery"><sgds-icon name="camera" slot="icon" size="md"></sgds-icon></sgds-sidebar-item>
+            </sgds-sidebar-section>
+            <sgds-sidebar-section title="Configuration" name="configuration" collapsible separator>
+              <sgds-sidebar-item title="Settings" name="settings"><sgds-icon name="gear" slot="icon" size="md"></sgds-icon></sgds-sidebar-item>
+              <sgds-sidebar-item title="Team" name="team"><sgds-icon name="users" slot="icon" size="md"></sgds-icon></sgds-sidebar-item>
+            </sgds-sidebar-section>
+          </sgds-sidebar>
+          <div class="content">Page content area</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== Sidenav -->
+    <section class="component" id="sidenav" data-name="Sidenav">
+      <h2>Sidenav</h2><span class="tag">&lt;sgds-sidenav&gt;</span>
+      <p class="desc">Vertical in-page navigation, up to three levels deep.</p>
+      <div class="demo narrow">
+        <sgds-sidenav>
+          <sgds-sidenav-item active>
+            <span slot="title">Getting started</span>
+            <sgds-sidenav-link><a href="#">Introduction</a></sgds-sidenav-link>
+            <sgds-sidenav-link active><a href="#">Installation</a></sgds-sidenav-link>
+            <sgds-sidenav-item>
+              <span slot="title">Frameworks</span>
+              <sgds-sidenav-link><a href="#">Angular</a></sgds-sidenav-link>
+              <sgds-sidenav-link><a href="#">Vue</a></sgds-sidenav-link>
+            </sgds-sidenav-item>
+          </sgds-sidenav-item>
+          <sgds-sidenav-item>
+            <span slot="title">Components</span>
+            <sgds-sidenav-link><a href="#">Button</a></sgds-sidenav-link>
+            <sgds-sidenav-link><a href="#">Input</a></sgds-sidenav-link>
+          </sgds-sidenav-item>
+          <sgds-sidenav-item><a href="#">Changelog (link)</a></sgds-sidenav-item>
+        </sgds-sidenav>
+      </div>
+    </section>
+
+    <!-- ===================================================== Skeleton -->
+    <section class="component" id="skeleton" data-name="Skeleton">
+      <h2>Skeleton</h2><span class="tag">&lt;sgds-skeleton&gt;</span>
+      <p class="desc">Placeholder shapes shown while content loads.</p>
+      <div class="demo row">
+        <sgds-skeleton width="96px" height="96px" borderRadius="50%" sheen></sgds-skeleton>
+        <div class="stack" style="gap:8px">
+          <sgds-skeleton width="240px" height="20px" borderRadius="4px" sheen></sgds-skeleton>
+          <sgds-skeleton width="180px" height="16px" borderRadius="4px" sheen></sgds-skeleton>
+          <sgds-skeleton width="200px" height="16px" borderRadius="4px" sheen></sgds-skeleton>
+        </div>
+        <sgds-skeleton width="160px" height="96px"></sgds-skeleton>
+      </div>
+    </section>
+
+    <!-- ===================================================== Spinner -->
+    <section class="component" id="spinner" data-name="Spinner">
+      <h2>Spinner</h2><span class="tag">&lt;sgds-spinner&gt;</span>
+      <p class="desc">Indicates loading or processing.</p>
+      <div class="demo">
+        <div class="row">
+          <sgds-spinner size="xs"></sgds-spinner>
+          <sgds-spinner size="sm"></sgds-spinner>
+          <sgds-spinner size="md"></sgds-spinner>
+          <sgds-spinner size="lg"></sgds-spinner>
+          <sgds-spinner size="xl"></sgds-spinner>
+          <sgds-spinner size="md" tone="neutral"></sgds-spinner>
+        </div>
+        <div class="row">
+          <sgds-spinner size="md" label="Loading…"></sgds-spinner>
+          <sgds-spinner size="md" label="Loading…" orientation="horizontal"></sgds-spinner>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== Status Dot -->
+    <section class="component" id="status-dot" data-name="Status Dot">
+      <h2>Status Dot</h2><span class="tag">&lt;sgds-status-dot&gt;</span>
+      <p class="desc">Compact status indicator, optionally with an icon.</p>
+      <sgds-alert show variant="warning" title="Not in the npm release yet" style="margin-bottom:16px">
+        <sgds-icon slot="icon" name="exclamation-triangle-fill" size="md"></sgds-icon>
+        This component is on the SGDS GitHub <code>master</code> branch but is not in v3.33.0 on npm. The markup below is correct and will render once you upgrade to a release that includes it.
+      </sgds-alert>
+      <div class="demo">
+        <div class="row">
+          <sgds-status-dot tone="success"></sgds-status-dot>
+          <sgds-status-dot tone="warning"></sgds-status-dot>
+          <sgds-status-dot tone="danger"></sgds-status-dot>
+          <sgds-status-dot tone="accent"></sgds-status-dot>
+          <sgds-status-dot tone="neutral"></sgds-status-dot>
+        </div>
+        <div class="row">
+          <sgds-status-dot iconName="check-circle-fill" tone="success"></sgds-status-dot>
+          <sgds-status-dot iconName="exclamation-circle-fill" tone="warning"></sgds-status-dot>
+          <sgds-status-dot iconName="xcircle-fill" tone="danger"></sgds-status-dot>
+          <sgds-status-dot iconName="info-circle-fill" tone="accent"></sgds-status-dot>
+          <sgds-status-dot iconName="plus-circle-fill" tone="neutral"></sgds-status-dot>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== Stepper -->
+    <section class="component" id="stepper" data-name="Stepper">
+      <h2>Stepper</h2><span class="tag">&lt;sgds-stepper&gt; · &lt;sgds-step&gt;</span>
+      <p class="desc">Shows progress through a multi-step flow.</p>
+      <h3>Horizontal, clickable</h3>
+      <div class="demo">
+        <sgds-stepper activeStep="1" clickable>
+          <sgds-step stepHeader="Personal details">Your name and contact.</sgds-step>
+          <sgds-step stepHeader="Address">Where you live.</sgds-step>
+          <sgds-step stepHeader="Review">Check your answers.</sgds-step>
+          <sgds-step stepHeader="Submit">Done.</sgds-step>
+        </sgds-stepper>
+      </div>
+      <h3>Vertical, with icons</h3>
+      <div class="demo">
+        <sgds-stepper orientation="vertical" activeStep="0">
+          <sgds-step stepHeader="Account" iconName="person">Create your account</sgds-step>
+          <sgds-step stepHeader="Profile" iconName="users">Fill in your profile</sgds-step>
+          <sgds-step stepHeader="Review" iconName="check-circle">Confirm</sgds-step>
+        </sgds-stepper>
+      </div>
+    </section>
+
+    <!-- ===================================================== Subnav -->
+    <section class="component" id="subnav" data-name="Subnav">
+      <h2>Subnav</h2><span class="tag">&lt;sgds-subnav&gt;</span>
+      <p class="desc">Secondary horizontal navigation for a section or event microsite.</p>
+      <div class="demo flush">
+        <sgds-subnav>
+          <h5 slot="header">Tech Conference 2026</h5>
+          <sgds-subnav-item active><a href="#">Overview</a></sgds-subnav-item>
+          <sgds-subnav-item><a href="#">Programme</a></sgds-subnav-item>
+          <sgds-subnav-item><a href="#">Speakers</a></sgds-subnav-item>
+          <sgds-subnav-item disabled><a href="#">Recordings</a></sgds-subnav-item>
+          <sgds-subnav-item><a href="#">FAQ</a></sgds-subnav-item>
+          <sgds-button slot="actions" size="sm">Register</sgds-button>
+        </sgds-subnav>
+      </div>
+    </section>
+
+    <!-- ===================================================== Switch -->
+    <section class="component" id="switch" data-name="Switch">
+      <h2>Switch</h2><span class="tag">&lt;sgds-switch&gt;</span>
+      <p class="desc">On/off toggle for a single setting.</p>
+      <div class="demo row">
+        <sgds-switch>Notifications</sgds-switch>
+        <sgds-switch checked>Enabled</sgds-switch>
+        <sgds-switch size="sm">Small</sgds-switch>
+        <sgds-switch size="lg">Large</sgds-switch>
+        <sgds-switch disabled>Disabled</sgds-switch>
+      </div>
+    </section>
+
+    <!-- ===================================================== System Banner -->
+    <section class="component" id="system-banner" data-name="System Banner">
+      <h2>System Banner</h2><span class="tag">&lt;sgds-system-banner&gt;</span>
+      <p class="desc">Site-wide announcement bar; several messages rotate.</p>
+      <div class="demo flush">
+        <sgds-system-banner show>
+          <sgds-system-banner-item>
+            <sgds-icon slot="icon" name="info-circle-fill" size="md"></sgds-icon>
+            Scheduled maintenance on Saturday, 2am to 6am. Some services may be unavailable.
+            <sgds-link size="sm" variant="light" slot="action"><a href="#">Learn more <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
+          </sgds-system-banner-item>
+          <sgds-system-banner-item>
+            <sgds-icon slot="icon" name="exclamation-triangle-fill" size="md"></sgds-icon>
+            Beware of scam messages claiming to be from government agencies.
+          </sgds-system-banner-item>
+        </sgds-system-banner>
+      </div>
+    </section>
+
+    <!-- ===================================================== Tab -->
+    <section class="component" id="tab" data-name="Tab">
+      <h2>Tab</h2><span class="tag">&lt;sgds-tab-group&gt; · &lt;sgds-tab&gt; · &lt;sgds-tab-panel&gt;</span>
+      <p class="desc">Switch between related views in the same space.</p>
+      <h3>Underlined (default)</h3>
+      <div class="demo">
+        <sgds-tab-group>
+          <sgds-tab slot="nav" panel="home">Home</sgds-tab>
+          <sgds-tab slot="nav" panel="profile">Profile</sgds-tab>
+          <sgds-tab slot="nav" panel="contact">Contact</sgds-tab>
+          <sgds-tab slot="nav" panel="disabled" disabled>Disabled</sgds-tab>
+          <sgds-tab-panel name="home">Home panel content.</sgds-tab-panel>
+          <sgds-tab-panel name="profile">Profile panel content.</sgds-tab-panel>
+          <sgds-tab-panel name="contact">Contact panel content.</sgds-tab-panel>
+          <sgds-tab-panel name="disabled">—</sgds-tab-panel>
+        </sgds-tab-group>
+      </div>
+      <h3>Solid, vertical</h3>
+      <div class="demo">
+        <sgds-tab-group variant="solid" orientation="vertical">
+          <sgds-tab slot="nav" panel="v1">Overview</sgds-tab>
+          <sgds-tab slot="nav" panel="v2">Details</sgds-tab>
+          <sgds-tab-panel name="v1">Overview content.</sgds-tab-panel>
+          <sgds-tab-panel name="v2">Details content.</sgds-tab-panel>
+        </sgds-tab-group>
+      </div>
+    </section>
+
+    <!-- ===================================================== Table -->
+    <section class="component" id="table" data-name="Table">
+      <h2>Table</h2><span class="tag">&lt;sgds-table&gt;</span>
+      <p class="desc">Simple data table built from row, head and cell elements.</p>
+      <div class="demo">
+        <sgds-table tableBorder headerBackground>
+          <sgds-table-row>
+            <sgds-table-head>#</sgds-table-head>
+            <sgds-table-head>First name</sgds-table-head>
+            <sgds-table-head>Last name</sgds-table-head>
+            <sgds-table-head>Status</sgds-table-head>
+          </sgds-table-row>
+          <sgds-table-row>
+            <sgds-table-cell>1</sgds-table-cell>
+            <sgds-table-cell>Wei Ming</sgds-table-cell>
+            <sgds-table-cell>Tan</sgds-table-cell>
+            <sgds-table-cell><sgds-badge variant="success" outlined>Approved</sgds-badge></sgds-table-cell>
+          </sgds-table-row>
+          <sgds-table-row>
+            <sgds-table-cell>2</sgds-table-cell>
+            <sgds-table-cell>Aisyah</sgds-table-cell>
+            <sgds-table-cell>Binte Ali</sgds-table-cell>
+            <sgds-table-cell><sgds-badge variant="warning" outlined>Pending</sgds-badge></sgds-table-cell>
+          </sgds-table-row>
+          <sgds-table-row>
+            <sgds-table-cell>3</sgds-table-cell>
+            <sgds-table-cell>Rajesh</sgds-table-cell>
+            <sgds-table-cell>Kumar</sgds-table-cell>
+            <sgds-table-cell><sgds-badge variant="danger" outlined>Rejected</sgds-badge></sgds-table-cell>
+          </sgds-table-row>
+        </sgds-table>
+      </div>
+    </section>
+
+    <!-- ===================================================== Table of Contents -->
+    <section class="component" id="table-of-contents" data-name="Table of Contents">
+      <h2>Table of Contents</h2><span class="tag">&lt;sgds-table-of-contents&gt;</span>
+      <p class="desc">List of in-page anchor links.</p>
+      <div class="demo narrow">
+        <sgds-table-of-contents>
+          <h5>On this page</h5>
+          <li slot="contents"><sgds-link size="sm"><a href="#accordion">Accordion</a></sgds-link></li>
+          <li slot="contents"><sgds-link size="sm"><a href="#button">Button</a></sgds-link></li>
+          <li slot="contents"><sgds-link size="sm"><a href="#input">Input</a></sgds-link></li>
+          <li slot="contents"><sgds-link size="sm"><a href="#tooltip">Tooltip</a></sgds-link></li>
+        </sgds-table-of-contents>
+      </div>
+    </section>
+
+    <!-- ===================================================== Textarea -->
+    <section class="component" id="textarea" data-name="Textarea">
+      <h2>Textarea</h2><span class="tag">&lt;sgds-textarea&gt;</span>
+      <p class="desc">Multi-line text input with optional character count.</p>
+      <div class="demo grid-2">
+        <sgds-textarea label="Feedback" hintText="Tell us what you think" placeholder="Type here…" rows="4"></sgds-textarea>
+        <sgds-textarea label="Short description" maxlength="100" placeholder="Max 100 characters" rows="4"></sgds-textarea>
+      </div>
+    </section>
+
+    <!-- ===================================================== Thumbnail Card -->
+    <section class="component" id="thumbnail-card" data-name="Thumbnail Card">
+      <h2>Thumbnail Card</h2><span class="tag">&lt;sgds-thumbnail-card&gt;</span>
+      <p class="desc">Card with a small thumbnail image beside the content.</p>
+      <div class="demo narrow">
+        <sgds-thumbnail-card>
+          <img slot="thumbnail" alt="Thumbnail" width="64" height="64" src="https://i.pravatar.cc/128?img=12" />
+          <sgds-badge variant="primary" slot="upper">New</sgds-badge>
+          <span slot="subtitle">SPEAKER</span>
+          <span slot="title">Designing for everyone</span>
+          <span slot="description">A talk on inclusive and accessible public services.</span>
+          <sgds-link slot="footer"><a href="#">View session <sgds-icon name="arrow-right"></sgds-icon></a></sgds-link>
+        </sgds-thumbnail-card>
+      </div>
+    </section>
+
+    <!-- ===================================================== Toast -->
+    <section class="component" id="toast" data-name="Toast">
+      <h2>Toast</h2><span class="tag">&lt;sgds-toast&gt; · &lt;sgds-toast-container&gt;</span>
+      <p class="desc">Short, non-blocking notification. Shown inline here; use <code>position</code> on the container to pin it to a corner.</p>
+      <div class="demo stack">
+        <div class="row">
+          <sgds-button data-toast="success">Show success toast</sgds-button>
+          <sgds-button variant="outline" data-toast="danger">Show error toast</sgds-button>
+        </div>
+        <sgds-toast-container position="top-end" id="toast-container"></sgds-toast-container>
+        <sgds-toast show title="Info">
+          <sgds-icon slot="icon" name="info-circle-fill" size="md"></sgds-icon>
+          This is a toast notification.
+          <sgds-link slot="action" size="sm"><a href="#">Action</a></sgds-link>
+        </sgds-toast>
+        <sgds-toast show variant="success" title="Saved" dismissible>
+          <sgds-icon slot="icon" name="check-circle-fill" size="md"></sgds-icon>
+          Your changes have been saved.
+        </sgds-toast>
+      </div>
+    </section>
+
+    <!-- ===================================================== Tooltip -->
+    <section class="component" id="tooltip" data-name="Tooltip">
+      <h2>Tooltip</h2><span class="tag">&lt;sgds-tooltip&gt;</span>
+      <p class="desc">Short helper text on hover, focus or click.</p>
+      <div class="demo row" style="padding:48px 24px">
+        <sgds-tooltip content="Top tooltip" placement="top"><sgds-button variant="outline">Top</sgds-button></sgds-tooltip>
+        <sgds-tooltip content="Right tooltip" placement="right"><sgds-button variant="outline">Right</sgds-button></sgds-tooltip>
+        <sgds-tooltip content="Bottom tooltip" placement="bottom"><sgds-button variant="outline">Bottom</sgds-button></sgds-tooltip>
+        <sgds-tooltip content="Left tooltip" placement="left"><sgds-button variant="outline">Left</sgds-button></sgds-tooltip>
+        <sgds-tooltip content="Clicked!" trigger="click"><sgds-button>Click me</sgds-button></sgds-tooltip>
+        <sgds-tooltip content="More information about this field"><sgds-icon name="info-circle" tabindex="0" ariaLabel="Information"></sgds-icon></sgds-tooltip>
+      </div>
+    </section>
+  </main>
+</div>
+
+<sgds-footer>
+  <h3 slot="title">SGDS Component Showcase</h3>
+  <span slot="description">Built with @govtechsg/sgds-web-component, plain HTML and CSS.</span>
+</sgds-footer>
+
+</body>
+</html>

@@ -1,8 +1,11 @@
-# SGDS Component Showcase (HTML/CSS only)
+# SGDS Component Showcase: CDN version
 
 One page that shows every component in
 [GovTechSG/sgds-web-component](https://github.com/GovTechSG/sgds-web-component/tree/master/src/components).
 No React and no build step.
+
+This version loads SGDS from the jsDelivr CDN, so it needs internet.
+For the version that works offline, see [`../sgds-showcase-offline/`](../sgds-showcase-offline/).
 
 ## Run
 
