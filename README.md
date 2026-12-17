@@ -1,4 +1,4 @@
-# DesignSystem
+# design-prototype
 
 Design systems and the designs made with them.
 
