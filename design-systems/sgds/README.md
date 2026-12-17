@@ -13,9 +13,10 @@
 - [`showcase/`](showcase/): one page that shows every SGDS component, HTML/CSS only.
 
 ## How Design Buddy uses SGDS
-- GovTech's 13 SGDS agent skills are bundled unchanged in `design-buddy/skills/sgds-*`, so component and token names come from the source.
-- The rules to check are in `design-buddy/skills/buddy-rulebook/references/sgds/sgds-rules.md`.
-- Prototypes compile only the `sgds:` utility classes they use, with `design-buddy/skills/code/scripts/build_sgds_css.sh`.
+Design Buddy lives in the private `quinnie-zhang/design-buddy` repo:
+- GovTech's 13 SGDS agent skills are bundled unchanged in `skills/sgds-*`, so component and token names come from the source.
+- The rules to check are in `skills/buddy-rulebook/references/sgds/sgds-rules.md`.
+- Prototypes compile only the `sgds:` utility classes they use, with `skills/code/scripts/build_sgds_css.sh`.
 
 ## Upgrading
-Bump the version in the showcase URLs, in this table and in `design-buddy/skills/buddy-rulebook/references/sources.md`. To refresh the bundled skills, copy `skills/` from the new release of the SGDS repository.
+Bump the version in the showcase URLs and in this table, and in the design-buddy repo's `skills/buddy-rulebook/references/sources.md`. To refresh the bundled skills, copy `skills/` from the new release of the SGDS repository.
