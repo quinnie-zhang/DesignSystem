@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apply for Bus Driver's Vocational Licence – Company Portal – Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400;1,14..32,600;1,14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="bdvl.sgds.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@govtechsg/sgds-web-component@3.34.0"></script>
+</head>
+<body>
+  <div class="sgds:min-h-screen sgds:flex sgds:flex-col sgds:bg-alternate">
+    <div>
+      <sgds-masthead fluid></sgds-masthead>
+      <sgds-mainnav fluid>
+        <a slot="brand" href="#main"><strong>Vocational Licence – Company Portal</strong></a>
+        <sgds-mainnav-item href="#" active>Applications</sgds-mainnav-item>
+        <sgds-mainnav-item href="#">Drivers</sgds-mainnav-item>
+        <sgds-mainnav-item href="#help">Help</sgds-mainnav-item>
+        <span slot="end" class="sgds:text-label-md sgds:text-label-default">Logged in: <strong>Tan Mei Ling</strong> · Sample Coach Services Pte Ltd (UEN 201912345K)</span>
+      </sgds-mainnav>
+    </div>
+
+    <main id="main" class="sgds-container sgds:py-2-xl sgds:flex sgds:flex-col sgds:gap-2-xl sgds:flex-1">
+      <sgds-alert show variant="warning" outlined title="Prototype">Prototype for design review only. This is not a live government service. All data is fictional.</sgds-alert>
+      <sgds-breadcrumb>
+        <sgds-breadcrumb-item><a href="#">Home</a></sgds-breadcrumb-item>
+        <sgds-breadcrumb-item><a href="#">Applications</a></sgds-breadcrumb-item>
+        <sgds-breadcrumb-item><a href="#" aria-current="page">New BDVL application</a></sgds-breadcrumb-item>
+      </sgds-breadcrumb>
+
+      <div class="sgds:flex sgds:flex-col sgds:gap-component-sm">
+        <h1 class="sgds:text-heading-lg sgds:font-bold sgds:leading-lg sgds:tracking-tight sgds:text-heading-default sgds:mb-0">Apply for a Bus Driver's Vocational Licence (BDVL) for a Malaysian driver</h1>
+        <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-0">For bus companies applying on behalf of a driver who holds a Work Permit.</p>
+      </div>
+
+      <div id="status" role="status" aria-live="polite" class="sgds:text-label-md sgds:text-label-default"></div>
+
+      <!-- ===== View 1: Before you start (DSS TX-2) ===== -->
+      <section id="view-start" aria-labelledby="start-h" class="sgds:bg-surface-default sgds:border sgds:border-muted sgds:rounded-lg sgds:p-layout-xs sgds:flex sgds:flex-col sgds:gap-lg">
+        <h2 id="start-h" class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-0">Before you start</h2>
+        <div class="sgds-grid">
+          <div class="sgds-col-4 sgds-col-sm-8 sgds-col-md-4 sgds-col-lg-6">
+            <h3 class="sgds:text-subtitle-md sgds:font-semibold sgds:text-heading-default">The driver must</h3>
+            <ul class="sgds:text-body-md sgds:text-body-default">
+              <li>be at least 21 years old</li>
+              <li>hold a valid Class 3 or 3A Singapore driving licence, held continuously for at least 1 year</li>
+              <li>hold a Work Permit with "Bus Driver" or "Bus Captain" as the occupation</li>
+              <li>be employed by your company as a bus driver</li>
+              <li>pass LTA's medical examination and background checks (LTA will tell you how after you apply)</li>
+            </ul>
+          </div>
+          <div class="sgds-col-4 sgds-col-sm-8 sgds-col-md-4 sgds-col-lg-6">
+            <h3 class="sgds:text-subtitle-md sgds:font-semibold sgds:text-heading-default">Have these ready</h3>
+            <ul class="sgds:text-body-md sgds:text-body-default">
+              <li>Work Permit, front and back, or the Ministry of Manpower (MOM) in-principle approval letter</li>
+              <li>Employment letter stating the driver is employed as a bus driver</li>
+              <li>Passport-sized photo of the driver</li>
+              <li>Malaysian passport (photo page)</li>
+            </ul>
+          </div>
+        </div>
+        <sgds-description-list-group bordered>
+          <sgds-description-list>Time needed<span slot="data">About 15 minutes. You can save a draft and come back.</span></sgds-description-list>
+          <sgds-description-list>Fee<span slot="data">[To confirm with LTA]</span></sgds-description-list>
+          <sgds-description-list>Processing time<span slot="data">[To confirm with LTA] working days after a complete application</span></sgds-description-list>
+        </sgds-description-list-group>
+        <div class="sgds:flex sgds:gap-sm">
+          <sgds-button id="start-btn" variant="primary">Start application</sgds-button>
+        </div>
+      </section>
+
+      <!-- ===== View 2: Multi-step form ===== -->
+      <section id="view-form" hidden aria-labelledby="form-h" class="sgds:hidden sgds:bg-surface-default sgds:border sgds:border-muted sgds:rounded-lg sgds:p-layout-xs sgds:flex sgds:flex-col sgds:gap-xl">
+        <h2 id="form-h" class="sgds:sr-only">Application form</h2>
+        <sgds-stepper id="stepper" activeStep="0">
+          <sgds-step stepHeader="Driver details"></sgds-step>
+          <sgds-step stepHeader="Licence and work pass"></sgds-step>
+          <sgds-step stepHeader="Documents"></sgds-step>
+          <sgds-step stepHeader="Review and submit"></sgds-step>
+        </sgds-stepper>
+
+        <div id="error-summary" class="sgds:hidden" hidden>
+          <sgds-alert show variant="danger" outlined title="There is a problem">
+            <ul id="error-list" class="sgds:mb-0"></ul>
+          </sgds-alert>
+        </div>
+
+        <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-0">All fields are mandatory unless marked (optional).</p>
+
+        <form id="bdvl-form" class="sgds:flex sgds:flex-col sgds:gap-lg">
+          <!-- Step 1 -->
+          <fieldset data-step="0" class="sgds:border-0 sgds:p-0 sgds:m-0 sgds:flex sgds:flex-col sgds:gap-lg">
+            <legend class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default sgds:mb-md">Step 1 of 4: Driver details</legend>
+            <sgds-input label="Full name (as in passport)" name="name" autocomplete="name" placeholder="e.g. Muhammad Faiz bin Ahmad" hasFeedback invalidFeedback="Enter the driver's full name as shown in the passport" required></sgds-input>
+            <sgds-input label="Foreign Identification Number (FIN)" name="fin" placeholder="e.g. G1234567X" hintText="9 characters, starting with F, G or M" pattern="^[FGMfgm][0-9]{7}[A-Za-z]$" hasFeedback invalidFeedback="Enter the FIN in the format G1234567X" required></sgds-input>
+            <sgds-select label="Nationality" name="nationality" value="MY" hasFeedback required>
+              <sgds-select-option value="MY">Malaysian</sgds-select-option>
+            </sgds-select>
+            <sgds-input label="Malaysian passport number" name="passport" placeholder="e.g. A12345678" hasFeedback invalidFeedback="Enter the passport number" required></sgds-input>
+            <sgds-datepicker id="dob" label="Date of birth" name="dob" hintText="DD/MM/YYYY. The driver must be at least 21 years old." hasFeedback invalidFeedback="Enter a date of birth showing the driver is at least 21" required></sgds-datepicker>
+            <sgds-input label="Driver's mobile number (optional)" type="tel" name="mobile" autocomplete="tel" placeholder="e.g. +65 8123 4567" hintText="Singapore or Malaysian number. LTA uses this to arrange the medical examination."></sgds-input>
+          </fieldset>
+
+          <!-- Step 2 -->
+          <fieldset data-step="1" hidden class="sgds:hidden sgds:border-0 sgds:p-0 sgds:m-0 sgds:flex sgds:flex-col sgds:gap-lg">
+            <legend class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default sgds:mb-md">Step 2 of 4: Licence and work pass</legend>
+            <sgds-radio-group label="Singapore driving licence class" name="licenceClass" hasFeedback invalidFeedback="Select the licence class" required>
+              <sgds-radio value="3">Class 3</sgds-radio>
+              <sgds-radio value="3A">Class 3A</sgds-radio>
+            </sgds-radio-group>
+            <sgds-datepicker id="licenceDate" label="Date the Class 3 or 3A licence was issued" name="licenceDate" hintText="DD/MM/YYYY. It must have been held continuously for at least 1 year." hasFeedback invalidFeedback="The licence must have been held for at least 1 year" required></sgds-datepicker>
+            <sgds-input label="Work Permit number" name="wp" placeholder="" hintText="As shown on the Work Permit card" hasFeedback invalidFeedback="Enter the Work Permit number" required></sgds-input>
+            <sgds-radio-group label="Occupation on the Work Permit" name="occupation" hasFeedback invalidFeedback="Select the occupation shown on the Work Permit" required>
+              <sgds-radio value="Bus Driver">Bus Driver</sgds-radio>
+              <sgds-radio value="Bus Captain">Bus Captain</sgds-radio>
+            </sgds-radio-group>
+            <sgds-datepicker id="startDate" label="Employment start date" name="startDate" hintText="DD/MM/YYYY" hasFeedback invalidFeedback="Enter the employment start date" required></sgds-datepicker>
+          </fieldset>
+
+          <!-- Step 3 -->
+          <fieldset data-step="2" hidden class="sgds:hidden sgds:border-0 sgds:p-0 sgds:m-0 sgds:flex sgds:flex-col sgds:gap-lg">
+            <legend class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default sgds:mb-md">Step 3 of 4: Documents</legend>
+            <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-0">PDF, JPG or PNG. Maximum 5 MB per file.</p>
+            <sgds-file-upload label="Work Permit (front and back) or MOM in-principle approval letter" name="docWp" accept=".pdf,.jpg,.jpeg,.png" multiple hasFeedback invalidFeedback="Upload the Work Permit or the MOM approval letter" required>Choose files</sgds-file-upload>
+            <sgds-file-upload label="Employment letter" hintText="Must state the driver is employed as a bus driver" name="docEmployment" accept=".pdf,.jpg,.jpeg,.png" hasFeedback invalidFeedback="Upload the employment letter" required>Choose file</sgds-file-upload>
+            <sgds-file-upload label="Passport-sized photo" hintText="Recent colour photo with a white background" name="docPhoto" accept=".jpg,.jpeg,.png" hasFeedback invalidFeedback="Upload a passport-sized photo" required>Choose file</sgds-file-upload>
+            <sgds-file-upload label="Malaysian passport (photo page)" name="docPassport" accept=".pdf,.jpg,.jpeg,.png" hasFeedback invalidFeedback="Upload the passport photo page" required>Choose file</sgds-file-upload>
+          </fieldset>
+
+          <!-- Step 4 -->
+          <fieldset data-step="3" hidden class="sgds:hidden sgds:border-0 sgds:p-0 sgds:m-0 sgds:flex sgds:flex-col sgds:gap-lg">
+            <legend class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default sgds:mb-md">Step 4 of 4: Review and submit</legend>
+            <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-0">Check the details before you submit. You can't change them after submitting.</p>
+            <div id="review" class="sgds:flex sgds:flex-col sgds:gap-lg"></div>
+            <sgds-checkbox name="declare" value="yes" hasFeedback invalidFeedback="Confirm the declaration to submit" required>I declare that the information given is true and complete, and that the driver is employed by Sample Coach Services Pte Ltd as a bus driver.</sgds-checkbox>
+          </fieldset>
+
+          <div class="sgds:flex sgds:flex-wrap sgds:gap-sm">
+            <sgds-button id="back-btn" variant="ghost" type="button" class="sgds:hidden" hidden>Back</sgds-button>
+            <sgds-button id="draft-btn" variant="outline" type="button">Save draft</sgds-button>
+            <sgds-button id="next-btn" variant="primary" type="button">Continue</sgds-button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ===== View 3: Outcome (DSS TX-9, TX-12, TX-13, TX-15) ===== -->
+      <section id="view-done" hidden aria-labelledby="done-h" class="sgds:hidden sgds:bg-surface-default sgds:border sgds:border-muted sgds:rounded-lg sgds:p-layout-xs sgds:flex sgds:flex-col sgds:gap-lg">
+        <sgds-alert show variant="success" title="Application submitted">
+          Reference number <strong>BDVL-2026-004218</strong>. We have sent an acknowledgement to tan.meiling@example.com.
+        </sgds-alert>
+        <h2 id="done-h" class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-0">What happens next</h2>
+        <ol class="sgds:text-body-md sgds:text-body-default">
+          <li>An LTA officer reviews the application within [to confirm] working days.</li>
+          <li>If anything is missing, we will email you. The status changes to "More information needed".</li>
+          <li>If the review passes, LTA contacts the driver to arrange the medical examination and background checks.</li>
+          <li>When the licence is approved, the driver gets a Digital LTA Vocational Licence in the Singpass app.</li>
+        </ol>
+        <div class="sgds:flex sgds:flex-wrap sgds:gap-sm">
+          <sgds-button variant="primary" type="button">Track application status</sgds-button>
+          <sgds-button variant="outline" type="button">Download acknowledgement (PDF)</sgds-button>
+          <sgds-button id="new-btn" variant="ghost" type="button">Start another application</sgds-button>
+        </div>
+      </section>
+
+      <!-- Consistent help (WCAG 3.2.6, DSS BD-9) -->
+      <section id="help" aria-labelledby="help-h" class="sgds:flex sgds:flex-col sgds:gap-component-sm">
+        <h2 id="help-h" class="sgds:text-subtitle-md sgds:font-semibold sgds:text-heading-default sgds:mb-0">Need help?</h2>
+        <p class="sgds:text-body-md sgds:text-body-default sgds:mb-0">Read the <sgds-link><a href="#">BDVL application guide</a></sgds-link> or <sgds-link><a href="#">contact LTA</a></sgds-link>.</p>
+      </section>
+    </main>
+
+    <sgds-footer contactHref="#" feedbackHref="#" faqHref="#" privacyHref="#" termsOfUseHref="#" sitemapHref="#"></sgds-footer>
+  </div>
+
+  <script>
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+    const status = $("#status");
+    const stepper = $("#stepper");
+    const panels = $$("fieldset[data-step]");
+    const fieldSel = "sgds-input, sgds-select, sgds-datepicker, sgds-radio-group, sgds-file-upload, sgds-checkbox";
+    let step = 0;
+    function setShown(el, on) { el.hidden = !on; el.classList.toggle("sgds:hidden", !on); }
+
+    function isoYearsAgo(n) { const d = new Date(); d.setFullYear(d.getFullYear() - n); return d.toISOString(); }
+    customElements.whenDefined("sgds-datepicker").then(() => {
+      $("#dob").maxDate = isoYearsAgo(21);
+      $("#licenceDate").maxDate = isoYearsAgo(1);
+      $("#startDate").maxDate = new Date(Date.now() + 90 * 864e5).toISOString();
+    });
+
+    function showView(id) {
+      ["view-start", "view-form", "view-done"].forEach(v => setShown($("#" + v), v === id));
+      const h = $("#" + id).querySelector("h2, legend");
+      if (h) { h.setAttribute("tabindex", "-1"); h.focus(); }
+    }
+
+    function showStep(i) {
+      step = i;
+      panels.forEach(p => setShown(p, Number(p.dataset.step) === i));
+      stepper.activeStep = i;
+      setShown($("#back-btn"), i !== 0);
+      $("#next-btn").textContent = i === panels.length - 1 ? "Submit application" : "Continue";
+      document.title = `Step ${i + 1} of 4: ${stepper.querySelectorAll("sgds-step")[i].stepHeader} – Apply for BDVL – Prototype`;
+      if (i === 3) buildReview();
+      const legend = panels[i].querySelector("legend");
+      legend.setAttribute("tabindex", "-1");
+      legend.focus();
+    }
+
+    function labelOf(el) { return el.label || el.getAttribute("label") || el.textContent.trim().slice(0, 60); }
+
+    function validateStep() {
+      const fields = $$(fieldSel, panels[step]).filter(f => f.hasAttribute("required"));
+      const bad = fields.filter(f => typeof f.reportValidity === "function" && !f.reportValidity());
+      const list = $("#error-list");
+      list.innerHTML = "";
+      bad.forEach(f => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = "#";
+        a.textContent = f.getAttribute("invalidFeedback") || labelOf(f);
+        a.addEventListener("click", e => { e.preventDefault(); f.focus(); });
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      const summary = $("#error-summary");
+      setShown(summary, bad.length > 0);
+      if (bad.length) { summary.setAttribute("tabindex", "-1"); summary.focus(); }
+      return bad.length === 0;
+    }
+
+    function val(name) {
+      const el = $(`[name="${name}"]`);
+      if (!el) return "";
+      if (el.tagName.toLowerCase() === "sgds-file-upload") return (el.files || []).map(f => f.name).join(", ") || "Not uploaded";
+      return el.value || "Not provided";
+    }
+
+    function section(title, rows, editStep) {
+      const wrap = document.createElement("div");
+      wrap.className = "sgds:flex sgds:flex-col sgds:gap-sm";
+      const head = document.createElement("div");
+      head.className = "sgds:flex sgds:items-center sgds:justify-between";
+      const h = document.createElement("h3");
+      h.className = "sgds:text-subtitle-md sgds:font-semibold sgds:text-heading-default sgds:mb-0";
+      h.textContent = title;
+      const edit = document.createElement("sgds-button");
+      edit.setAttribute("variant", "ghost");
+      edit.setAttribute("ariaLabel", "Change " + title.toLowerCase());
+      edit.textContent = "Change";
+      edit.addEventListener("click", () => showStep(editStep));
+      head.append(h, edit);
+      const dl = document.createElement("sgds-description-list-group");
+      dl.setAttribute("bordered", "");
+      rows.forEach(([k, v]) => {
+        const d = document.createElement("sgds-description-list");
+        d.append(document.createTextNode(k));
+        const s = document.createElement("span");
+        s.slot = "data";
+        s.textContent = v;
+        d.append(s);
+        dl.append(d);
+      });
+      wrap.append(head, dl);
+      return wrap;
+    }
+
+    function buildReview() {
+      const r = $("#review");
+      r.innerHTML = "";
+      r.append(
+        section("Driver details", [["Full name", val("name")], ["FIN", val("fin").toUpperCase()], ["Nationality", "Malaysian"], ["Passport number", val("passport")], ["Date of birth", val("dob")], ["Mobile number", val("mobile")]], 0),
+        section("Licence and work pass", [["Licence class", val("licenceClass")], ["Licence issue date", val("licenceDate")], ["Work Permit number", val("wp")], ["Occupation", val("occupation")], ["Employment start date", val("startDate")]], 1),
+        section("Documents", [["Work Permit or MOM letter", val("docWp")], ["Employment letter", val("docEmployment")], ["Photo", val("docPhoto")], ["Passport photo page", val("docPassport")]], 2)
+      );
+    }
+
+    $("#start-btn").addEventListener("click", () => { showView("view-form"); showStep(0); });
+    $("#back-btn").addEventListener("click", () => { setShown($("#error-summary"), false); showStep(step - 1); });
+    $("#next-btn").addEventListener("click", () => {
+      if (!validateStep()) return;
+      if (step < panels.length - 1) { showStep(step + 1); return; }
+      document.title = "Application submitted – Apply for BDVL – Prototype";
+      showView("view-done");
+    });
+    $("#draft-btn").addEventListener("click", () => {
+      const t = new Date().toLocaleTimeString("en-SG", { hour: "2-digit", minute: "2-digit" });
+      status.textContent = `Draft saved at ${t}. You can find it under Applications > Drafts for 30 days.`;
+    });
+    $("#new-btn").addEventListener("click", () => { $("#bdvl-form").reset(); showView("view-start"); });
+  </script>
+</body>
+</html>

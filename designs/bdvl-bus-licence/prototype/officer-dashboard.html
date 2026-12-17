@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BDVL applications for review – LTA Officer Dashboard – Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400;1,14..32,600;1,14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="bdvl.sgds.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@govtechsg/sgds-web-component@3.34.0"></script>
+</head>
+<body>
+  <div class="sgds:min-h-screen sgds:flex sgds:flex-col sgds:bg-alternate">
+    <div>
+      <sgds-masthead fluid></sgds-masthead>
+      <sgds-mainnav fluid>
+        <a slot="brand" href="#main"><strong>Vocational Licence – Officer Workspace</strong></a>
+        <sgds-mainnav-item href="#" active>Review queue</sgds-mainnav-item>
+        <sgds-mainnav-item href="#">Licences</sgds-mainnav-item>
+        <sgds-mainnav-item href="#">Reports</sgds-mainnav-item>
+        <sgds-mainnav-item href="#help">Help</sgds-mainnav-item>
+        <span slot="end" class="sgds:text-label-md sgds:text-label-default">Logged in: <strong>Officer Lim Wei Jie</strong></span>
+      </sgds-mainnav>
+    </div>
+
+    <main id="main" class="sgds-container sgds:py-2-xl sgds:flex sgds:flex-col sgds:gap-2-xl sgds:flex-1">
+      <sgds-alert show variant="warning" outlined title="Prototype">Prototype for design review only. Not a live system. All applicants and companies are fictional.</sgds-alert>
+      <div class="sgds:flex sgds:flex-col sgds:gap-component-sm">
+        <h1 class="sgds:text-heading-lg sgds:font-bold sgds:leading-lg sgds:tracking-tight sgds:text-heading-default sgds:mb-0">BDVL applications for review</h1>
+        <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-0">Bus Driver's Vocational Licence applications from bus companies for Malaysian Work Permit holders.</p>
+      </div>
+
+      <div id="status" role="status" aria-live="polite"></div>
+
+      <!-- Summary -->
+      <section aria-labelledby="sum-h">
+        <h2 id="sum-h" class="sgds:sr-only">Summary</h2>
+        <ul id="stats" class="sgds-grid sgds:list-none sgds:p-0 sgds:m-0"></ul>
+      </section>
+
+      <!-- Queue -->
+      <section aria-labelledby="queue-h" class="sgds:bg-surface-default sgds:border sgds:border-muted sgds:rounded-lg sgds:p-layout-xs sgds:flex sgds:flex-col sgds:gap-lg">
+        <h2 id="queue-h" class="sgds:text-subtitle-md sgds:font-semibold sgds:text-heading-default sgds:mb-0">Review queue</h2>
+        <div class="sgds:flex sgds:flex-wrap sgds:items-end sgds:gap-lg">
+          <div class="sgds:flex-1">
+            <sgds-input id="search" type="search" label="Search" name="search" placeholder="Name, FIN, reference or company"></sgds-input>
+          </div>
+          <sgds-select id="filter" label="Status" name="statusFilter" value="open">
+            <sgds-select-option value="open">Open cases</sgds-select-option>
+            <sgds-select-option value="all">All</sgds-select-option>
+            <sgds-select-option value="New">New</sgds-select-option>
+            <sgds-select-option value="In review">In review</sgds-select-option>
+            <sgds-select-option value="More info needed">More info needed</sgds-select-option>
+            <sgds-select-option value="Approved">Approved</sgds-select-option>
+            <sgds-select-option value="Rejected">Rejected</sgds-select-option>
+          </sgds-select>
+        </div>
+        <p id="count" class="sgds:text-label-md sgds:font-semibold sgds:text-label-default sgds:mb-0"></p>
+        <div class="sgds:overflow-x-auto sgds:min-w-0">
+          <sgds-table id="queue" responsive="lg"></sgds-table>
+        </div>
+      </section>
+
+      <section id="help" aria-labelledby="help-h" class="sgds:flex sgds:flex-col sgds:gap-component-sm">
+        <h2 id="help-h" class="sgds:text-subtitle-md sgds:font-semibold sgds:text-heading-default sgds:mb-0">Need help?</h2>
+        <p class="sgds:text-body-md sgds:text-body-default sgds:mb-0">See the <sgds-link><a href="#">BDVL review guidelines</a></sgds-link> or <sgds-link><a href="#">contact the VL helpdesk</a></sgds-link>.</p>
+      </section>
+    </main>
+
+    <sgds-footer contactHref="#" feedbackHref="#" faqHref="#" privacyHref="#" termsOfUseHref="#" sitemapHref="#"></sgds-footer>
+  </div>
+
+  <!-- Review drawer -->
+  <sgds-drawer id="review" size="lg" placement="end" ariaLabel="Review application">
+    <h2 slot="title" id="r-title" class="sgds:text-heading-sm sgds:font-semibold sgds:mb-0">Review application</h2>
+    <span slot="description" id="r-desc"></span>
+    <div class="sgds:flex sgds:flex-col sgds:gap-xl">
+      <div id="r-badges" class="sgds:flex sgds:flex-wrap sgds:gap-sm"></div>
+
+      <section aria-labelledby="chk-h" class="sgds:flex sgds:flex-col sgds:gap-sm">
+        <h3 id="chk-h" class="sgds:text-subtitle-md sgds:font-semibold sgds:text-heading-default sgds:mb-0">Eligibility checks</h3>
+        <p class="sgds:text-body-sm sgds:text-body-subtle sgds:mb-0">Worked out from the submitted details. Confirm against the documents.</p>
+        <ul id="r-checks" class="sgds:list-none sgds:p-0 sgds:m-0 sgds:flex sgds:flex-col sgds:gap-xs"></ul>
+      </section>
+
+      <section aria-labelledby="det-h" class="sgds:flex sgds:flex-col sgds:gap-sm">
+        <h3 id="det-h" class="sgds:text-subtitle-md sgds:font-semibold sgds:text-heading-default sgds:mb-0">Details</h3>
+        <sgds-description-list-group id="r-details" bordered></sgds-description-list-group>
+      </section>
+
+      <section aria-labelledby="doc-h" class="sgds:flex sgds:flex-col sgds:gap-sm">
+        <h3 id="doc-h" class="sgds:text-subtitle-md sgds:font-semibold sgds:text-heading-default sgds:mb-0">Documents</h3>
+        <ul id="r-docs" class="sgds:text-body-md sgds:mb-0"></ul>
+      </section>
+
+      <section aria-labelledby="dec-h" class="sgds:flex sgds:flex-col sgds:gap-lg">
+        <h3 id="dec-h" class="sgds:text-subtitle-md sgds:font-semibold sgds:text-heading-default sgds:mb-0">Decision</h3>
+        <sgds-radio-group id="decision" label="Outcome" name="decision" hasFeedback invalidFeedback="Select an outcome" required>
+          <sgds-radio value="Approved">Approve: proceed to medical examination and background checks</sgds-radio>
+          <sgds-radio value="More info needed">Request more information from the company</sgds-radio>
+          <sgds-radio value="Rejected">Reject</sgds-radio>
+        </sgds-radio-group>
+        <sgds-textarea id="remarks" label="Remarks to the company" name="remarks" placeholder="" hintText="Required when you request information or reject. The company sees this message." hasFeedback invalidFeedback="Enter remarks for the company"></sgds-textarea>
+      </section>
+    </div>
+    <div slot="footer" class="sgds:flex sgds:gap-sm">
+      <sgds-button id="r-cancel" variant="ghost">Cancel</sgds-button>
+      <sgds-button id="r-submit" variant="primary">Submit decision</sgds-button>
+    </div>
+  </sgds-drawer>
+
+  <!-- Confirm reject (WCAG 3.3.4) -->
+  <sgds-modal id="confirm" size="sm">
+    <h2 slot="title" class="sgds:text-heading-sm sgds:font-semibold sgds:mb-0">Reject this application?</h2>
+    <span slot="description">The company will be told the application was rejected, with your remarks. This can't be undone.</span>
+    <div slot="footer" class="sgds:flex sgds:gap-sm">
+      <sgds-button id="c-cancel" variant="ghost">Go back</sgds-button>
+      <sgds-button id="c-ok" variant="primary" tone="danger">Reject application</sgds-button>
+    </div>
+  </sgds-modal>
+
+  <script>
+    const $ = (s, r = document) => r.querySelector(s);
+    const BADGE = { "New": "primary", "In review": "warning", "More info needed": "cyan", "Approved": "success", "Rejected": "danger" };
+    const OPEN = ["New", "In review", "More info needed"];
+    const today = new Date(2026, 11, 17);
+    const apps = [
+      { ref: "BDVL-2026-004218", name: "Muhammad Faiz bin Ahmad", fin: "G1234567X", company: "Sample Coach Services Pte Ltd", submitted: "17/12/2026", status: "New", dob: "1990-03-14", licClass: "3", licDate: "2024-08-02", occ: "Bus Driver", wp: "012345678" },
+      { ref: "BDVL-2026-004201", name: "Lee Chong Wei", fin: "G7654321M", company: "Example Bus Transport Pte Ltd", submitted: "16/12/2026", status: "In review", dob: "1985-11-02", licClass: "3A", licDate: "2021-05-20", occ: "Bus Captain", wp: "023456789" },
+      { ref: "BDVL-2026-004187", name: "Siti Nur Aisyah binti Kamal", fin: "M2345678K", company: "Demo Express Coaches Pte Ltd", submitted: "15/12/2026", status: "More info needed", dob: "1999-06-30", licClass: "3", licDate: "2026-02-10", occ: "Bus Driver", wp: "034567890" },
+      { ref: "BDVL-2026-004166", name: "Rajesh a/l Subramaniam", fin: "G3456789P", company: "Sample Coach Services Pte Ltd", submitted: "12/12/2026", status: "Approved", dob: "1980-01-19", licClass: "3", licDate: "2019-09-09", occ: "Bus Driver", wp: "045678901" },
+      { ref: "BDVL-2026-004150", name: "Wong Kah Meng", fin: "G4567890Q", company: "Example Bus Transport Pte Ltd", submitted: "10/12/2026", status: "Rejected", dob: "2006-04-04", licClass: "3", licDate: "2025-12-01", occ: "Bus Driver", wp: "056789012" },
+      { ref: "BDVL-2026-004149", name: "Nurul Huda binti Osman", fin: "M5678901L", company: "Demo Express Coaches Pte Ltd", submitted: "10/12/2026", status: "New", dob: "1993-08-21", licClass: "3A", licDate: "2022-03-15", occ: "Bus Captain", wp: "067890123" }
+    ];
+    let current = null;
+    function setShown(el, on) { el.hidden = !on; el.classList.toggle("sgds:hidden", !on); }
+
+    const yearsSince = iso => (today - new Date(iso)) / (365.25 * 864e5);
+    const fmt = iso => iso.split("-").reverse().join("/");
+    const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (text != null) e.textContent = text; return e; };
+    const badge = s => el("sgds-badge", { variant: BADGE[s], outlined: "" }, s);
+
+    function renderStats() {
+      const ul = $("#stats");
+      ul.innerHTML = "";
+      [["New", "New"], ["In review", "In review"], ["More info needed", "Waiting for company"], ["Approved", "Approved this month"]].forEach(([s, label]) => {
+        const li = el("li", { class: "sgds-col-4 sgds-col-sm-4 sgds-col-md-4 sgds-col-lg-3 sgds:bg-surface-default sgds:border sgds:border-muted sgds:rounded-lg sgds:p-layout-xs sgds:flex sgds:flex-col sgds:gap-xs" });
+        li.append(el("span", { class: "sgds:text-label-md sgds:text-label-default" }, label));
+        li.append(el("span", { class: "sgds:text-heading-lg sgds:font-bold sgds:text-heading-default" }, String(apps.filter(a => a.status === s).length)));
+        ul.append(li);
+      });
+    }
+
+    function renderQueue() {
+      const q = ($("#search").value || "").toLowerCase();
+      const f = $("#filter").value || "open";
+      const rows = apps.filter(a => (f === "all" || (f === "open" ? OPEN.includes(a.status) : a.status === f)) && [a.name, a.fin, a.ref, a.company].join(" ").toLowerCase().includes(q));
+      const t = $("#queue");
+      t.innerHTML = "";
+      const head = el("sgds-table-row");
+      ["Reference", "Driver", "Company", "Submitted", "Status", "Action"].forEach(h => head.append(el("sgds-table-head", {}, h)));
+      t.append(head);
+      rows.forEach(a => {
+        const r = el("sgds-table-row");
+        r.append(el("sgds-table-cell", {}, a.ref));
+        const who = el("sgds-table-cell");
+        const w = el("div", { class: "sgds:flex sgds:flex-col" }); w.append(el("span", { class: "sgds:font-semibold" }, a.name), el("span", { class: "sgds:text-body-sm sgds:text-body-subtle" }, a.fin)); who.append(w);
+        r.append(who, el("sgds-table-cell", {}, a.company), el("sgds-table-cell", {}, a.submitted));
+        const st = el("sgds-table-cell"); st.append(badge(a.status)); r.append(st);
+        const act = el("sgds-table-cell");
+        const b = el("sgds-button", { variant: OPEN.includes(a.status) ? "outline" : "ghost", size: "sm", ariaLabel: (OPEN.includes(a.status) ? "Review " : "View ") + a.name + ", " + a.ref }, OPEN.includes(a.status) ? "Review" : "View");
+        b.addEventListener("click", () => openReview(a));
+        act.append(b); r.append(act);
+        t.append(r);
+      });
+      $("#count").textContent = `Showing ${rows.length} of ${apps.length} applications`;
+    }
+
+    function openReview(a) {
+      current = a;
+      $("#r-title").textContent = a.name;
+      $("#r-desc").textContent = `${a.ref} · ${a.company} · submitted ${a.submitted}`;
+      const bd = $("#r-badges"); bd.innerHTML = ""; bd.append(badge(a.status));
+      const age = yearsSince(a.dob), held = yearsSince(a.licDate);
+      const checks = [
+        [age >= 21, `Age ${Math.floor(age)} (minimum 21)`],
+        [held >= 1, `Class ${a.licClass} licence held ${held.toFixed(1)} years (minimum 1)`],
+        [["Bus Driver", "Bus Captain"].includes(a.occ), `Work Permit occupation: ${a.occ}`],
+        [null, "Medical examination and background checks: arranged after approval"]
+      ];
+      const ul = $("#r-checks"); ul.innerHTML = "";
+      checks.forEach(([ok, text]) => {
+        const li = el("li", { class: "sgds:flex sgds:items-center sgds:gap-sm sgds:text-body-md" });
+        li.append(ok === null ? el("sgds-badge", { variant: "neutral", outlined: "" }, "Pending") : el("sgds-badge", { variant: ok ? "success" : "danger" }, ok ? "Pass" : "Fail"), el("span", {}, text));
+        ul.append(li);
+      });
+      const dl = $("#r-details"); dl.innerHTML = "";
+      [["FIN", a.fin], ["Nationality", "Malaysian"], ["Date of birth", fmt(a.dob)], ["Licence class", "Class " + a.licClass], ["Licence issue date", fmt(a.licDate)], ["Work Permit number", a.wp], ["Occupation", a.occ]].forEach(([k, v]) => {
+        const d = el("sgds-description-list"); d.append(document.createTextNode(k)); const s = el("span", { slot: "data" }, v); d.append(s); dl.append(d);
+      });
+      const docs = $("#r-docs"); docs.innerHTML = "";
+      ["Work Permit (front and back).pdf", "Employment letter.pdf", "Passport photo.jpg", "Malaysian passport photo page.pdf"].forEach(n => { const li = el("li"); const l = el("sgds-link"); l.append(el("a", { href: "#" }, n)); li.append(l); docs.append(li); });
+      const open = OPEN.includes(a.status);
+      setShown($("#decision").closest("section"), open);
+      setShown($("#r-submit"), open);
+      $("#decision").value = ""; $("#remarks").value = "";
+      $("#review").show();
+    }
+
+    function applyDecision(d) {
+      current.status = d;
+      $("#review").hide();
+      $("#status").textContent = `${current.ref} updated: ${d}. The company has been notified by email.`;
+      renderStats(); renderQueue();
+    }
+
+    $("#r-submit").addEventListener("click", () => {
+      const dec = $("#decision"), rem = $("#remarks");
+      if (!dec.reportValidity()) return;
+      const needRemarks = dec.value !== "Approved";
+      if (needRemarks && !(rem.value || "").trim()) { rem.setInvalid ? rem.setInvalid(true) : (rem.invalid = true); rem.focus(); return; }
+      if (dec.value === "Rejected") { $("#confirm").show(); return; }
+      applyDecision(dec.value);
+    });
+    $("#r-cancel").addEventListener("click", () => $("#review").hide());
+    $("#c-cancel").addEventListener("click", () => $("#confirm").hide());
+    $("#c-ok").addEventListener("click", () => { $("#confirm").hide(); applyDecision("Rejected"); });
+    $("#search").addEventListener("sgds-input", renderQueue);
+    $("#filter").addEventListener("sgds-change", renderQueue);
+
+    Promise.all(["sgds-table", "sgds-select", "sgds-input"].map(t => customElements.whenDefined(t))).then(() => { renderStats(); renderQueue(); });
+  </script>
+</body>
+</html>
